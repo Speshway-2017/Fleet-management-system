@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:475613162648:android:512e3325007dff817374ed",
         "android_client_info": {
-          "package_name": "com.fleetmanagement.driver_mobile"
+          "package_name": "site.speshway.cms"
         }
       },
       "oauth_client": [],

@@ -1,4 +1,4 @@
-package com.fleetmanagement.driver_mobile
+package site.speshway.cms
 
 import io.flutter.embedding.android.FlutterActivity
 

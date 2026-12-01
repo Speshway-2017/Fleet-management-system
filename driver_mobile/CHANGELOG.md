@@ -2,6 +2,16 @@
 
 All notable changes to the Fleet Driver Mobile application will be documented in this file.
 
+## [2.16.01] - 2026-11-27
+
+### Android Play Store Release Signing Configuration
+- **Play Store Release Signing (`android/app/build.gradle.kts`, `android/key.properties`)**:
+  - Configured `signingConfigs.release` in `android/app/build.gradle.kts` to load signing credentials from `android/key.properties` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`).
+  - Updated `buildTypes.release` to sign release builds and App Bundles (`.aab`) with the `release` signing config when `android/key.properties` is present (falling back to `debug` only if `key.properties` is absent).
+  - Created gitignored `android/key.properties` referencing `upload-keystore.jks` (placed in `android/app/upload-keystore.jks`).
+- **Android Application ID / Package Name (`android/app/build.gradle.kts`, `MainActivity.kt`, `google-services.json`)**:
+  - Updated `namespace`, `applicationId`, `MainActivity.kt` package path (`kotlin/site/speshway/cms/MainActivity.kt`), and `google-services.json` `package_name` from `com.fleetmanagement.driver_mobile` to `site.speshway.cms`.
+
 ## [2.16.00] - 2026-11-16
 
 ### Dynamic Notification Badge & Zero-Unread Synchronization

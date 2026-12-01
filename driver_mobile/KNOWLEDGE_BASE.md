@@ -663,6 +663,12 @@ The application connects to a Node.js/Express backend API for session operations
   - **Comprehensive Build Artifact Exclusion**: Added explicit `exclude` rules in `driver_mobile/analysis_options.yaml` and root `analysis_options.yaml` for `build/**`, `.dart_tool/**`, and native platform wrappers (`android/**`, `ios/**`, `windows/**`), eliminating false-positive warnings and scan overhead.
   - **Java/Gradle Language Server Shielding**: Configured `java.import.exclusions` in `.vscode/settings.json` to prevent the Java Language Server from mistakenly attempting to compile Android Gradle files as standalone Java projects.
 
+* **Android Play Store Release Signing (`android/app/build.gradle.kts`, `android/key.properties`)**:
+  - **Application ID / Package Name**: Configured as `site.speshway.cms` across `android/app/build.gradle.kts` (`namespace` & `applicationId`), `android/app/src/main/kotlin/site/speshway/cms/MainActivity.kt`, and `android/app/google-services.json`.
+  - **Gradle Signing Configuration**: `driver_mobile/android/app/build.gradle.kts` loads `android/key.properties` via `java.util.Properties` and configures `signingConfigs.release` (`keyAlias`, `keyPassword`, `storeFile`, `storePassword`).
+  - **Release Build Signing**: `buildTypes.release` uses `signingConfigs.getByName("release")` whenever `android/key.properties` is present for Play Store `.aab` (`flutter build appbundle --release`) and `.apk` (`flutter build apk --release`) builds.
+  - **Secret Hygiene**: Both `android/key.properties` and `**/*.jks` (including `android/app/upload-keystore.jks`) are excluded by `driver_mobile/android/.gitignore`.
+
 
 
 

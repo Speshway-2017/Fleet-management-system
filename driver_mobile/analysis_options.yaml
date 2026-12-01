@@ -18,6 +18,7 @@ analyzer:
     - "macos/**"
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - web/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
